@@ -1,0 +1,11 @@
+[Unit]
+Description=Control chrony according to the state of ptp4l.
+Requires=ptp4l.service
+After=ptp4l.service
+
+[Service]
+Type=simple
+ExecStart=/opt/linuxptp/synchronizer.sh
+
+[Install]
+WantedBy=multi-user.target

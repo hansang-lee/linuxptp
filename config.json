@@ -1,0 +1,8 @@
+{
+  "linuxptp": {
+    "online": false,
+    "version": "3.1.1",
+    "interface": "eth0",
+    "priority": 10
+  }
+}

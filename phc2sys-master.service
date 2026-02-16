@@ -1,0 +1,15 @@
+[Unit]
+Description=Synchronize system clock or PTP hardware clock (PHC) - Master
+Documentation=man:phc2sys
+Wants=ptp4l.service
+Requires=synchronizer.service
+After=synchronizer.service
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=3
+ExecStart=/opt/linuxptp/phc2sys -s CLOCK_REALTIME -c xxx -O 0 --step_threshold=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Precision Time Protocol (PTP) service
+Documentation=man:ptp4l
+After=network-online.target
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=3
+ExecStart=/opt/linuxptp/ptp4l -i xxx -f /opt/linuxptp/configs/override.cfg
+
+[Install]
+WantedBy=multi-user.target
